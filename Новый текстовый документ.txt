@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DST_CLUB_AUDIO - Официальный дилер PRIDE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif;}
+body{background:#0b0b0b;color:#fff;}
+.container{max-width:1200px;margin:auto;padding:15px;}
+header{background:#000;border-bottom:2px solid #c00000;}
+.header-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.logo{line-height:1.1;}
+.logo-main{font-size:26px;font-weight:900;color:#c00000;}
+.logo-sub{font-size:14px;letter-spacing:2px;}
+.dealer{font-size:11px;color:#aaa;}
+.nav{display:flex;gap:20px;}
+.nav a{color:#fff;text-decoration:none;font-size:14px;text-transform:uppercase;}
+.nav a:hover{color:#c00000;}
+.btn{background:#c00000;color:#fff;padding:10px 16px;text-decoration:none;font-weight:bold;border-radius:3px;}
+.btn:hover{background:#ff0000;}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.burger span{width:25px;height:3px;background:#fff;}
+@media(max-width:900px){.nav{display:none;}.burger{display:flex;}}
+section{padding:50px 0;}
+h2{color:#c00000;margin-bottom:20px;}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;}
+.category-card{background:#111;padding:20px;text-align:center;border-radius:5px;transition:0.3s;}
+.category-card:hover{background:#1a1a1a;}
+.category-card h3{color:#fff;margin-bottom:10px;}
+form{background:#111;padding:20px;border-radius:5px;max-width:500px;margin:auto;}
+form input, form textarea{width:100%;padding:10px;margin-bottom:15px;border:none;border-radius:3px;}
+form button{background:#c00000;color:#fff;padding:10px;font-weight:bold;width:100%;border:none;border-radius:3px;cursor:pointer;}
+form button:hover{background:#ff0000;}
+footer{background:#000;border-top:2px solid #c00000;padding:20px;text-align:center;}
+.manager-number{color:#c00000;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">
+      <span class="logo-main">DST</span> <span class="logo-sub">CLUB AUDIO</span>
+      <div class="dealer">Официальный дилер PRIDE</div>
+    </div>
+    <nav class="nav">
+      <a href="#speakers">Динамики</a>
+      <a href="#subs">Сабвуферы</a>
+      <a href="#amps">Усилители</a>
+      <a href="#wires">Проводка</a>
+      <a href="#fuses">Предохранители</a>
+      <a href="#accessories">Аксессуары</a>
+    </nav>
+    <a href="#order" class="btn">Оставить заявку</a>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<section id="categories">
+  <div class="container">
+    <h2>Категории PRIDE</h2>
+    <div class="category-grid">
+      <div class="category-card" id="speakers"><h3>Динамики</h3></div>
+      <div class="category-card" id="subs"><h3>Сабвуферы</h3></div>
+      <div class="category-card" id="amps"><h3>Усилители</h3></div>
+      <div class="category-card" id="wires"><h3>Проводка</h3></div>
+      <div class="category-card" id="fuses"><h3>Предохранители</h3></div>
+      <div class="category-card" id="accessories"><h3>Аксессуары</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="container">
+    <h2>Оставить заявку</h2>
+    <form id="orderForm">
+      <input type="text" name="name" placeholder="Имя" required>
+      <input type="tel" name="phone" placeholder="Телефон" required>
+      <input type="text" name="product" placeholder="Товар" required>
+      <textarea name="comment" placeholder="Комментарий"></textarea>
+      <button type="submit">Отправить</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>Менеджеры:</p>
+  <p class="manager-number" id="manager1">+998 90 XXX XX XX</p>
+  <p class="manager-number" id="manager2">+998 91 XXX XX XX</p>
+  <p class="manager-number" id="manager3">+998 93 XXX XX XX</p>
+  <p>&copy; 2026 DST_CLUB_AUDIO - Официальный дилер PRIDE</p>
+</footer>
+
+<script>
+// Бургер меню для мобильных
+const burger = document.getElementById('burger');
+const nav = document.querySelector('.nav');
+burger.addEventListener('click', () => {
+  nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+});
+
+// Форма заявок на почту (пример)
+document.getElementById('orderForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  alert("Заявка отправлена! Мы свяжемся с вами.");
+  this.reset();
+});
+
+// Админка: простая реализация смены менеджеров (без кода)
+function setManagerNumber(number, index){
+  document.getElementById('manager'+index).innerText = number;
+}
+
+// Пример: можно менять так
+// setManagerNumber("+998901234567", 1);
+</script>
+
+</body>
